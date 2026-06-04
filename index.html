@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Age Verification</title>
+    <!-- Telegram WebApp SDK -->
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+    <style>
+        body { background-color: #1c1c1e; color: white; font-family: sans-serif; text-align: center; padding: 50px 20px; }
+        .btn { background-color: #ff3b30; color: white; border: none; padding: 15px 30px; font-size: 18px; border-radius: 8px; cursor: pointer; font-weight: bold; }
+    </style>
+</head>
+<body>
+    <h2>⚠️ WARNING: 18+ ONLY</h2>
+    <p>මෙම චැනලයෙහි වැඩිහිටියන්ට පමණක් සුදුසු අන්තර්ගතයන් අඩංගු වේ. ඉදිරියට යාමට ඔබට වයස 18 සම්පූර්ණ වී තිබිය යුතුය.</p>
+    <br><br>
+    <button class="btn" onclick="verifyAge()">I AM 18+ / ENTER</button>
+
+    <script>
+        // Initialize Telegram WebApp
+        const tg = window.Telegram.WebApp;
+        tg.expand(); // Make it full screen
+
+        function verifyAge() {
+            window.location.href = "https://t.me/+dyvDf7mp4RgzNjQ9";
+        }
+    </script>
+</body>
+</html>
