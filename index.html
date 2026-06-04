@@ -2,28 +2,212 @@
 <html lang="si">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Age Verification</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Alakamandawa - Gateway</title>
     <!-- Telegram WebApp SDK -->
     <script src="https://telegram.org/js/telegram-web-app.js"></script>
     <style>
-        body { background-color: #1c1c1e; color: white; font-family: sans-serif; text-align: center; padding: 50px 20px; }
-        .btn { background-color: #ff3b30; color: white; border: none; padding: 15px 30px; font-size: 18px; border-radius: 8px; cursor: pointer; font-weight: bold; }
+        /* Modern Reset & Dark Royal Theme */
+        * {
+            box-sizing: border-box;
+            user-select: none;
+            -webkit-user-select: none;
+        }
+        
+        body { 
+            background: radial-gradient(circle at center, #101726 0%, #070a12 100%);
+            color: #ffffff;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* Ambient Premium Background Glows */
+        body::before {
+            content: '';
+            position: absolute;
+            width: 300px;
+            height: 300px;
+            background: rgba(255, 215, 0, 0.05);
+            border-radius: 50%;
+            top: 20%;
+            left: 20%;
+            filter: blur(80px);
+            z-index: 1;
+        }
+
+        body::after {
+            content: '';
+            position: absolute;
+            width: 250px;
+            height: 250px;
+            background: rgba(255, 45, 85, 0.03);
+            border-radius: 50%;
+            bottom: 20%;
+            right: 20%;
+            filter: blur(80px);
+            z-index: 1;
+        }
+
+        /* Glassmorphism Main Card */
+        .card {
+            background: rgba(255, 255, 255, 0.02);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            padding: 40px 30px;
+            border-radius: 28px;
+            border: 1px solid rgba(255, 215, 0, 0.18);
+            max-width: 90%;
+            width: 360px;
+            text-align: center;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+            z-index: 10;
+            transform: translateY(0);
+            transition: all 0.3s ease;
+        }
+
+        /* Glowing Crown/Shield Icon Place holder */
+        .icon-container {
+            width: 60px;
+            height: 60px;
+            background: rgba(255, 215, 0, 0.1);
+            border: 1px solid rgba(255, 215, 0, 0.4);
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 0 auto 20px auto;
+            box-shadow: 0 0 15px rgba(255, 215, 0, 0.2);
+        }
+
+        .icon-container svg {
+            fill: #ffd700;
+            width: 28px;
+            height: 28px;
+        }
+
+        h1 {
+            font-size: 28px;
+            font-weight: 700;
+            letter-spacing: 3px;
+            margin: 0 0 5px 0;
+            color: #ffd700;
+            text-shadow: 0 0 15px rgba(255, 215, 0, 0.3);
+        }
+
+        .subtitle {
+            font-size: 11px;
+            color: #718096;
+            margin-top: 0;
+            margin-bottom: 30px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-weight: 600;
+        }
+
+        .warning-text {
+            font-size: 13.5px;
+            line-height: 1.6;
+            color: #cbd5e1;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+            padding-bottom: 22px;
+            margin-bottom: 22px;
+            text-align: justify;
+            text-justify: inter-word;
+        }
+
+        .warning-text.en {
+            border-bottom: none;
+            padding-bottom: 0;
+            margin-bottom: 35px;
+            color: #94a3b8;
+        }
+
+        /* Luxury Gold Button Effect */
+        .btn { 
+            background: linear-gradient(135deg, #ffe033 0%, #b8860b 100%);
+            color: #000000; 
+            border: none; 
+            padding: 16px; 
+            font-size: 15px; 
+            border-radius: 50px; 
+            cursor: pointer; 
+            font-weight: 700;
+            width: 100%;
+            letter-spacing: 1px;
+            box-shadow: 0 6px 25px rgba(218, 165, 32, 0.3);
+            transition: all 0.2s ease;
+            outline: none;
+        }
+        
+        .btn:hover {
+            box-shadow: 0 6px 30px rgba(218, 165, 32, 0.5);
+        }
+
+        .btn:active {
+            transform: scale(0.96);
+            opacity: 0.9;
+        }
     </style>
 </head>
 <body>
-    <h2>⚠️ WARNING: 18+ ONLY</h2>
-    <p>මෙම චැනලයෙහි වැඩිහිටියන්ට පමණක් සුදුසු අන්තර්ගතයන් අඩංගු වේ. ඉදිරියට යාමට ඔබට වයස 18 සම්පූර්ණ වී තිබිය යුතුය.</p>
-    <br><br>
-    <button class="btn" onclick="verifyAge()">I AM 18+ / ENTER</button>
+
+    <div class="card">
+        <!-- Royal Lock/Shield Icon -->
+        <div class="icon-container">
+            <svg viewBox="0 0 24 24">
+                <path d="M18,8H17V6A5,5,0,0,0,7,6V8H6a3,3,0,0,0,-3,3v8a3,3,0,0,0,3,3H18a3,3,0,0,0,3,-3V11A3,3,0,0,0,18,8ZM9,6a3,3,0,0,1,6,0V8H9ZM12,16a1.5,1.5,0,1,1,1.5,-1.5A1.5,1.5,0,0,1,12,16Z"/>
+            </svg>
+        </div>
+
+        <h1>ආලකමන්දාව</h1>
+        <div class="subtitle">Alakamandawa Gateway</div>
+        
+        <!-- Sinhala Context -->
+        <p class="warning-text">
+            <strong>⚠️ ප්‍රවේශය සීමා කර ඇත:</strong> මෙම ජාලයෙහි වැඩිහිටියන්ට පමණක් සුදුසු (18+) අන්තර්ගතයන් අඩංගු වේ. ඉදිරියට යාමට ඔබගේ එකඟතාවය සහ වයස අවුරුදු 18 සම්පූර්ණ වී තිබීම අනිවාර්ය වේ.
+        </p>
+        
+        <!-- English Context -->
+        <p class="warning-text en">
+            <strong>⚠️ RESTRICTED ACCESS:</strong> This network contains explicit adult material. By clicking below, you confirm that you are at least 18 years of age and agree to enter.
+        </p>
+
+        <!-- Dynamic Action Button -->
+        <button class="btn" onclick="verifyAndRedirect()">Confirm I'm 18+</button>
+    </div>
 
     <script>
-        // Initialize Telegram WebApp
+        // Telegram WebApp Initialization
         const tg = window.Telegram.WebApp;
-        tg.expand(); // Make it full screen
+        
+        // Force the webapp to open in maximum full-screen height
+        tg.expand();
+        
+        // Inform Telegram that the interface is ready to be shown
+        tg.ready();
 
-        function verifyAge() {
-            window.location.href = "https://t.me/+dyvDf7mp4RgzNjQ9";
+        // Trigger Haptic Feedback for a premium app feel (vibration)
+        if (tg.HapticFeedback) {
+            tg.HapticFeedback.impactOccurred('medium');
+        }
+
+        function verifyAndRedirect() {
+            // Trigger a light success vibration on click
+            if (tg.HapticFeedback) {
+                tg.HapticFeedback.notificationOccurred('success');
+            }
+
+            const PRIVATE_CHANNEL_LINK = "https://t.me/+dyvDf7mp4RgzNjQ9";
+            
+            // Seamlessly redirect inside Telegram client
+            window.location.href = PRIVATE_CHANNEL_LINK;
         }
     </script>
 </body>
